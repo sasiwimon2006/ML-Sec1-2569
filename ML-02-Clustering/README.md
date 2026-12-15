@@ -1,8 +1,8 @@
-# ML-02-Clustering: ECG Heartbeat Clustering with K-Means
+# ML-02-Clustering: การจัดกลุ่มจังหวะการเต้นของหัวใจ (ECG) ด้วย K-Means
 
-โปรเจกต์ Python สำหรับจัดกลุ่มสัญญาณคลื่นไฟฟ้าหัวใจ (**ECG**) จากชุดข้อมูล **PTB Diagnostic ECG Database** (`ptbdb_normal.csv` และ `ptbdb_abnormal.csv`) ด้วยอัลกอริทึม **K-Means** ครอบคลุมตั้งแต่การโหลดข้อมูล การทำความสะอาดและปรับสเกล การทดลองจูนค่า `k` การประเมินผล ไปจนถึงการบันทึกตารางผลลัพธ์ (`.csv`) และกราฟ (`.png`)
+สคริปต์และโมดูล Python สำหรับจัดกลุ่มสัญญาณคลื่นไฟฟ้าหัวใจ (**ECG**) จากชุดข้อมูล **PTB Diagnostic ECG Database** (`ptbdb_normal.csv` และ `ptbdb_abnormal.csv`) โดยใช้อัลกอริทึม **K-Means** ทำงานครบวงจรตั้งแต่อ่านข้อมูล ล้างค่าผิดปกติและปรับสเกล ค้นหาจำนวนกลุ่ม (`k`) ที่เหมาะสม ประเมินผลลัพธ์ ไปจนถึงเซฟตาราง (`.csv`) และรูปกราฟ (`.png`)
 
-## เทคโนโลยีที่ใช้ (Tech Stack)
+## เครื่องมือและไลบรารีหลัก (Tech Stack)
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
@@ -10,40 +10,40 @@
 ![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)
 ![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge&logo=python&logoColor=white)
 
-## การตั้งค่าชุดข้อมูลและการทดลอง (Dataset & Experiment Setup)
+## รายละเอียดชุดข้อมูลและการทดลอง (Dataset & Experiment Setup)
 
-| รายการตั้งค่า | รายละเอียด |
+| หัวข้อ | รายละเอียด |
 | :--- | :--- |
-| **ชุดข้อมูล (Dataset)** | PTB Diagnostic ECG Database (Kaggle ECG Heartbeat Categorization Dataset) |
-| **ไฟล์ข้อมูล** | `ptbdb_normal.csv` (`0` = ปกติ) และ `ptbdb_abnormal.csv` (`1` = ผิดปกติ) ในโฟลเดอร์หลักของโปรเจกต์ (`ML-02-Clustering/`) |
-| **ขนาดข้อมูล** | สัญญาณ ECG รายรอบ (heartbeat) `14,552` ตัวอย่าง, `187` คุณลักษณะ (`X` ขนาด `(14552, 187)`, `y` ขนาด `(14552,)`) |
-| **การเตรียมข้อมูล** | จัดการค่าว่างและค่าไม่จำกัด (`NaN`, `inf`) และปรับสเกลด้วย `StandardScaler` (ค่าเฉลี่ย `0`, ส่วนเบี่ยงเบนมาตรฐาน `1`) |
-| **อัลกอริทึม** | K-Means (`init="k-means++"`, `n_init=10`, `random_state=42`) |
-| **ช่วงค่า `k` ที่ทดลอง** | `k = 2` (โมเดลหลัก) และเปรียบเทียบช่วง `k = 2` ถึง `6` |
-| **เกณฑ์ประเมินผล** | Inertia (Elbow Method), Silhouette Score และ Davies-Bouldin Index |
-| **ไฟล์ผลลัพธ์** | `results/k_tuning_results.csv`, `figures/k_tuning.png` และ `figures/pca_clusters_k2.png` |
+| **แหล่งข้อมูล** | PTB Diagnostic ECG Database (Kaggle ECG Heartbeat Categorization Dataset) |
+| **ไฟล์ต้นฉบับ** | `ptbdb_normal.csv` (ป้ายกำกับ `0` = ปกติ) และ `ptbdb_abnormal.csv` (ป้ายกำกับ `1` = ผิดปกติ) วางไว้ที่รากของโปรเจกต์ (`ML-02-Clustering/`) |
+| **สัดส่วนข้อมูล** | สัญญาณ ECG ต่อรอบการเต้น `14,552` แถว, `187` ฟีเจอร์ (`X` ขนาด `(14552, 187)`, `y` ขนาด `(14552,)`) |
+| **ขั้นเตรียมข้อมูล** | จัดการค่า `NaN` และ `inf` จากนั้นทำ standardization ด้วย `StandardScaler` (ค่าเฉลี่ย `0`, ส่วนเบี่ยงเบนมาตรฐาน `1`) |
+| **ตัวแบบจัดกลุ่ม** | K-Means (`init="k-means++"`, `n_init=10`, `random_state=42`) |
+| **ค่า `k` ที่ทดสอบ** | โมเดลหลักที่ `k = 2` พร้อมเปรียบเทียบช่วง `k = 2` ถึง `6` |
+| **ตัวชี้วัดคุณภาพ** | Inertia (Elbow Method), Silhouette Score และ Davies-Bouldin Index |
+| **ไฟล์เอาต์พุต** | `results/k_tuning_results.csv`, `results/clusters_k2.csv`, `figures/k_tuning.png` และ `figures/pca_clusters_k2.png` |
 
-## โครงสร้างโปรเจกต์ (Project Structure)
+## ผังโครงสร้างโฟลเดอร์ (Project Structure)
 
 ```text
 ML-02-Clustering/
-├── k_cluster_run.py      # รันไปป์ไลน์การจัดกลุ่มทั้งหมดตั้งแต่ต้นจนจบ
-├── load_data.py          # โหลดข้อมูล ECG (ptbdb_normal.csv, ptbdb_abnormal.csv) และป้ายกำกับ
-├── preprocess.py         # ทำความสะอาดค่า NaN/inf และปรับสเกลด้วย StandardScaler
-├── k_mean.py             # รันการจัดกลุ่มด้วย K-Means บนข้อมูลที่เตรียมไว้
+├── k_cluster_run.py      # สคริปต์หลักสำหรับรันทั้งไปป์ไลน์ตั้งแต่ต้นจนจบ
+├── load_data.py          # ดึงข้อมูล ECG (ptbdb_normal.csv, ptbdb_abnormal.csv) พร้อม label
+├── preprocess.py         # จัดการ NaN/inf และปรับสเกลด้วย StandardScaler
+├── k_mean.py             # ฝึกและจัดกลุ่มด้วย K-Means บนข้อมูลที่ปรับสเกลแล้ว
 ├── evaluation.py         # คำนวณ Silhouette Score และ Davies-Bouldin Index
-├── tune_kmean.py         # ทดลองค่า k ในช่วง 2–6 และเก็บค่าตัวชี้วัดแต่ละค่า k
-├── plot_result.py        # สร้างและบันทึกกราฟลงในโฟลเดอร์ figures/
-├── requirements.txt      # รายการไลบรารีที่ต้องติดตั้ง
-├── results/              # เก็บไฟล์ผลลัพธ์ .csv (เช่น k_tuning_results.csv)
-└── figures/              # เก็บไฟล์กราฟ .png (k_tuning.png, pca_clusters_k2.png)
+├── tune_kmean.py         # กวาดค่า k ตั้งแต่ 2–6 และบันทึกเมตริกแต่ละค่า
+├── plot_result.py        # วาดและเซฟกราฟผลลัพธ์ไว้ในโฟลเดอร์ figures/
+├── requirements.txt      # รายการแพ็กเกจ Python ที่ต้องใช้
+├── results/              # โฟลเดอร์เก็บไฟล์ตาราง .csv (k_tuning_results.csv, clusters_k2.csv)
+└── figures/              # โฟลเดอร์เก็บไฟล์กราฟ .png (k_tuning.png, pca_clusters_k2.png)
 ```
 
-## การติดตั้งและใช้งานบน Windows (Installation on Windows)
+## วิธีติดตั้งและรันบน Windows (Installation on Windows)
 
-เปิด PowerShell ที่โฟลเดอร์หลักของโปรเจกต์ (`ML-02-Clustering/`) แล้วรันคำสั่งตามลำดับ:
+เปิด PowerShell แล้วเข้าไปที่โฟลเดอร์ `ML-02-Clustering/` จากนั้นทำตามขั้นตอนด้านล่าง:
 
-### 1. สร้างและเตรียม Virtual Environment
+### 1. สร้าง Virtual Environment
 
 ```powershell
 python --version
@@ -51,53 +51,53 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
 ```
 
-### 2. ติดตั้งไลบรารีที่จำเป็น
+### 2. ติดตั้งแพ็กเกจจาก `requirements.txt`
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-### 3. เตรียมไฟล์ชุดข้อมูล
+### 3. จัดวางไฟล์ชุดข้อมูล
 
-ดาวน์โหลดชุดข้อมูล **ECG Heartbeat Categorization Dataset (PTB-DB)** จาก Kaggle แล้ววางไฟล์ไว้ที่:
+ดาวน์โหลด **ECG Heartbeat Categorization Dataset (PTB-DB)** จาก Kaggle แล้วนำไฟล์ไปไว้ตามตำแหน่งนี้:
 
 ```text
 ML-02-Clustering/ptbdb_normal.csv
 ML-02-Clustering/ptbdb_abnormal.csv
 ```
 
-### 4. รันโปรแกรม
+### 4. สั่งรันไปป์ไลน์
 
 ```powershell
 .\.venv\Scripts\python.exe k_cluster_run.py
 ```
 
-*(หากเปิดใช้งาน `.venv` ด้วย `.\.venv\Scripts\Activate.ps1` แล้ว สามารถใช้คำสั่ง `python k_cluster_run.py` ได้โดยตรง)*
+*(ถ้าเปิดใช้สภาพแวดล้อมเสมือนด้วย `.\.venv\Scripts\Activate.ps1` อยู่แล้ว สามารถพิมพ์ `python k_cluster_run.py` ได้เลย)*
 
-## ผลการทดลอง (Experimental Results)
+## ผลลัพธ์จากการทดลอง (Experimental Results)
 
-เมื่อทดลองจัดกลุ่มด้วย **K-Means** บนข้อมูล ECG ที่ผ่านการทำความสะอาดและปรับสเกลด้วย `StandardScaler` แล้ว เลือกจำนวนกลุ่มสุดท้ายที่ **`k = 2`** โดยมีค่าตัวชี้วัดดังนี้:
+หลังทำความสะอาดและปรับสเกลข้อมูล ECG ด้วย `StandardScaler` แล้วทดลองจัดกลุ่มด้วย **K-Means** พบว่า **`k = 2`** ให้ผลลัพธ์โดดเด่นที่สุด โดยมีรายละเอียดดังนี้:
 
-| ตัวชี้วัด (Metric) | ค่าที่วัดได้ (`k = 2`) | การแปลผลเบื้องต้น |
+| ตัวชี้วัด (Metric) | ค่าที่ได้ (`k = 2`) | ข้อสังเกต |
 | :--- | :---: | :--- |
-| **Silhouette Score** | `0.3009` | การแยกตัวของกลุ่มอยู่ในระดับปานกลาง และสูงสุดเมื่อเทียบกับ `k` ค่าอื่นในช่วง `2–6` |
-| **Davies-Bouldin Index** | `1.5783` | ค่าต่ำกว่าแปลว่ากลุ่มกระชับและห่างกันมากขึ้น — ได้ค่าดีที่สุดในทุกค่า `k` ที่ทดลอง |
-| **Inertia** | `2,078,587.4` | ผลรวมระยะทางกำลังสองของแต่ละจุดไปยัง centroid ของกลุ่มที่ `k = 2` |
+| **Silhouette Score** | `0.3009` | โครงสร้างกลุ่มแยกกันปานกลาง และสูงกว่าทุกค่า `k` ในช่วง `2–6` |
+| **Davies-Bouldin Index** | `1.5783` | ยิ่งต่ำยิ่งดี — ทำคะแนนได้ดีที่สุดเมื่อเทียบกับช่วง `k` ที่ทดสอบทั้งหมด |
+| **Inertia** | `2,078,587.4` | ผลรวมระยะทางยกกำลังสองจากสมาชิกแต่ละจุดไปยัง centroid ของกลุ่มที่ `k = 2` |
 
-ดูรายละเอียดทุกค่า `k` และกราฟเพิ่มเติมได้ที่ `results/k_tuning_results.csv`, `figures/k_tuning.png` และ `figures/pca_clusters_k2.png`
+สามารถดูตารางเปรียบเทียบทุกค่า `k` และกราฟประกอบได้ที่ `results/k_tuning_results.csv`, `figures/k_tuning.png` และ `figures/pca_clusters_k2.png`
 
-## สรุปและแนวทางพัฒนาต่อ (Summary & Future Work)
+## บทสรุปและโจทย์ต่อยอด (Summary & Future Work)
 
-จากการทดลองบนชุดข้อมูล PTB-DB (`14,552` ตัวอย่าง, `187` คุณลักษณะ) พบว่า **`k = 2`** ให้ผลสอดคล้องกับโครงสร้างหลัก 2 กลุ่มและทำคะแนนตัวชี้วัดได้ดีกว่า `k = 3–6`
+บนข้อมูล PTB-DB ขนาด `14,552` ตัวอย่าง (`187` ฟีเจอร์) การตั้งค่า **`k = 2`** สอดคล้องกับกลุ่มหลัก 2 รูปแบบของข้อมูลและให้ตัวชี้วัดดีกว่าช่วง `k = 3–6`
 
-- **จุดแข็ง:** แยกโมดูลชัดเจนและรันครบทั้งไปป์ไลน์ตั้งแต่โหลดข้อมูลจนถึงสร้างไฟล์ `.csv` และกราฟ `.png` อัตโนมัติ
-- **ข้อจำกัด:** การคำนวณระยะทางแบบ Euclidean ในพื้นที่ `187` มิติโดยตรงอาจไวต่อความคลาดเคลื่อนของรูปคลื่นที่คาบเกี่ยวกันระหว่างสัญญาณปกติและผิดปกติ
-- **แนวทางพัฒนาต่อ:**
-  - ทดลองลดมิติข้อมูลด้วย PCA หรือ tríchฟีเจอร์เชิงเวลา/ความถี่ก่อนจัดกลุ่ม
-  - เปรียบเทียบกับอัลกอริทึมอื่น เช่น Agglomerative Clustering หรือ Gaussian Mixture Model (GMM)
-  - เพิ่มตัวชี้วัดเทียบกับป้ายกำกับจริง (`y`) เช่น Adjusted Rand Index (ARI), Normalized Mutual Information (NMI) หรือ Purity
+- **จุดเด่น:** โค้ดแยกหน้าที่เป็นสัดส่วนชัดเจน และรันจบครบทั้งการประมวลผล บันทึก `.csv` และสร้างกราฟ `.png` ในคำสั่งเดียว
+- **ข้อจำกัด:** การวัดระยะ Euclidean บนมิติ `187` มิติตรงๆ อาจได้รับผลกระทบจากความคล้ายคลึงกันของรูปคลื่นบางช่วงระหว่างสัญญาณปกติกับผิดปกติ
+- **ไอเดียพัฒนาต่อ:**
+  - ลดมิติข้อมูลด้วย PCA หรือสกัดฟีเจอร์ด้านเวลา/ความถี่ก่อนเข้าสู่อัลกอริทึมจัดกลุ่ม
+  - เทียบผลลัพธ์กับวิธีอื่น เช่น Agglomerative Clustering หรือ Gaussian Mixture Model (GMM)
+  - วัดผลเทียบกับป้ายกำกับจริง (`y`) เพิ่มเติม เช่น Adjusted Rand Index (ARI), Normalized Mutual Information (NMI) หรือ Purity
 
-## เอกสารอ้างอิง (References)
+## แหล่งอ้างอิง (References)
 
 - Kaggle ECG Heartbeat Categorization Dataset (PTB Diagnostic ECG Database): `ptbdb_normal.csv` และ `ptbdb_abnormal.csv`
 - Kachuee, M., Fazeli, S., & Sarrafzadeh, M. (2018). *ECG Heartbeat Classification: A Deep Transferable Representation*. arXiv preprint arXiv:1805.00794.
