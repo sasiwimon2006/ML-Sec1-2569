@@ -65,7 +65,6 @@ python k_cluster_run.py
 | **Inertia** | `2,078,587.4` | ผลรวมระยะทางกำลังสองของข้อมูลไปยังจุดศูนย์กลางกลุ่มที่ `k = 2` |
 
 *(ดูตารางค่าตัวชี้วัดและกราฟเพิ่มเติมได้ใน `results/k_tuning_results.csv`, `figures/k_tuning.png` และ `figures/pca_clusters_k2.png`)*
-*(ดูตารางค่าตัวชี้วัดและกราฟเพิ่มเติมได้ใน `results/k_tuning_results.csv`, `figures/k_tuning.png` และ `figures/pca_clusters_k2.png`)*
 ## สรุป (Summary)
 จากการทดลองใช้ K-Means Clustering จัดกลุ่มสัญญาณ ECG บนชุดข้อมูล PTB-DB (`14,552` ตัวอย่าง, `187` คุณลักษณะ) หลังทำ Preprocessing และปรับสเกลด้วย `StandardScaler` พบว่าที่ **`k = 2`** ให้ค่า **Silhouette Score เท่ากับ `0.3009`** และ **Davies-Bouldin Index เท่ากับ `1.5783`** ซึ่งเป็นจุดที่แบ่งกลุ่มได้ชัดเจนและเหมาะสมที่สุดเมื่อเทียบกับ `k = 3..6`
 - **จุดแข็ง:** มีไปป์ไลน์ครบวงจรตั้งแต่โหลดข้อมูล ปรับสเกล ทดลองจูนค่า `k` ประเมินผล ไปจนถึงสร้างไฟล์ตาราง `.csv` และกราฟ `.png` อัตโนมัติ
