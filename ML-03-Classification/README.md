@@ -19,6 +19,14 @@
     * `3` (**F**): จังหวะผสมระหว่างปกติและห้องล่างเต้นผิดจังหวะ (Fusion of ventricular and normal beat)
     * `4` (**Q**): จังหวะที่ไม่สามารถระบุได้แน่ชัด / ใส่เครื่องกระตุ้นหัวใจ (Unclassifiable / Paced beat)
 
+#### ตัวอย่างลักษณะคลื่นไฟฟ้าหัวใจและการกระจายตัวของข้อมูล
+
+* **ตัวอย่างสัญญาณคลื่นไฟฟ้าหัวใจ (ECG Sample Waveforms) ในแต่ละคลาส:**
+![ECG Sample Waveforms](result_plot/sample_waveforms.png)
+
+* **สัดส่วนจำนวนข้อมูลในแต่ละคลาส (Class Distribution):**
+![Class Distribution](result_plot/class_distribution.png)
+
 ---
 
 ## 🔄 2. ผังงานขั้นตอนการทำงาน (Workflow Flowchart)
